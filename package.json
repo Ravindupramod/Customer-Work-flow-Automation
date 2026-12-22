@@ -1,0 +1,19 @@
+{
+  "name": "customer-message-triage",
+  "version": "1.1.0",
+  "private": true,
+  "description": "AI-assisted customer message triage with mandatory human approval, built in n8n",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "npm run check:sync && npm run validate && npm run test:unit",
+    "test:unit": "node --test \"tests/unit/*.test.js\"",
+    "test:e2e": "node tests/e2e/run.js",
+    "validate": "node scripts/validate-workflow.js",
+    "check:sync": "node scripts/sync-code-nodes.js --check",
+    "sync": "node scripts/sync-code-nodes.js --write",
+    "docs": "bash scripts/build-docs.sh"
+  }
+}

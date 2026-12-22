@@ -1,0 +1,10 @@
+{
+  "message_id": [
+    "not",
+    "a",
+    "string"
+  ],
+  "message": {
+    "text": "not a string"
+  }
+}

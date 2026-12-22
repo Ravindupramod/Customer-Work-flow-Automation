@@ -1,0 +1,16 @@
+{
+  "_comment": "Maps each readable Code-node source file to the node it lives in inside workflow/customer_message_triage.workflow.json. 'npm run sync' copies files into the workflow; 'npm run check:sync' fails if they differ.",
+  "workflow": "workflow/customer_message_triage.workflow.json",
+  "nodes": {
+    "01_normalize.js": "Normalize & Validate Input",
+    "02_check_duplicate.js": "Check Duplicate",
+    "03_build_llm_request.js": "Build LLM Request",
+    "04_classify_llm.js": "Classify LLM Result",
+    "05_validate_ai.js": "Validate AI Output",
+    "06_prepare_invalid.js": "Prepare Invalid Record",
+    "07_converge.js": "Converge Record",
+    "08_build_response.js": "Build Response",
+    "09_review_validate.js": "Validate Review Decision",
+    "10_review_check.js": "Check Transition"
+  }
+}

@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"   # weekly: catches breakage from new n8n releases
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Sync check, validation, unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+
+  e2e:
+    name: End-to-end tests (real n8n, simulated AI and Slack)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/cache@v4
+        with:
+          path: .e2e/node_modules
+          key: n8n-2.35.7-${{ runner.os }}
+      - run: npm run test:e2e
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: n8n-log
+          path: .e2e/n8n.log
+
+  docs:
+    name: Build the PDF documentation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-latex-extra texlive-pictures texlive-fonts-recommended poppler-utils
+      - run: npm run docs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: documentation-pdf
+          path: docs/Customer_Message_Triage_Documentation.pdf

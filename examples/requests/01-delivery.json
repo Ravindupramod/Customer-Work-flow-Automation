@@ -1,0 +1,8 @@
+{
+  "message_id": "MSG-1001",
+  "channel": "email",
+  "customer_name": "Sarah",
+  "customer_email": "sarah@example.com",
+  "order_number": "PL-48213",
+  "message": "Hi, my mattress was meant to arrive on Monday and it's now Thursday. No one has called me. Where is it?"
+}

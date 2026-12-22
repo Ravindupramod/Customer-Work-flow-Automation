@@ -1,0 +1,26 @@
+# dependencies and local test installs
+node_modules/
+.e2e/
+
+# logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# secrets - never commit these
+.env
+.env.*
+!.env.example
+
+# LaTeX build files (the PDF in docs/ is committed on purpose)
+*.aux
+*.toc
+*.out
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.listing
+*.bbl
+*.blg
