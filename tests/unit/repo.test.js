@@ -74,7 +74,7 @@ test('the manifest maps every Code-node source file', () => {
 test('required repository files exist', () => {
   for (const f of ['README.md', 'LICENSE', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', '.gitignore', '.editorconfig', '.gitattributes',
     'docs/SETUP.md', 'docs/OPERATIONS.md', 'docs/ARCHITECTURE.md', 'docs/API.md', 'docs/TESTING.md',
-    'docs/Customer_Message_Triage_Documentation.tex', 'docs/Customer_Message_Triage_Documentation.pdf',
+    'docs/Customer_Message_Triage_Project_Report.pdf',
     '.github/workflows/ci.yml', '.github/pull_request_template.md', 'scripts/build-docs.sh', 'examples/send-samples.sh',
     '.env.example', 'CODE_OF_CONDUCT.md', 'workflow/README.md', 'tests/e2e/README.md', 'examples/requests/README.md']) assert.ok(exists(f), f);
 });
@@ -82,7 +82,7 @@ test('.gitignore keeps node_modules, local n8n installs, env files and LaTeX bui
   const g = read('.gitignore');
   for (const p of ['node_modules/', '.e2e/', '.env', '*.aux']) assert.ok(g.includes(p), p);
 });
-test('the PDF is a real PDF', () => assert.equal(fs.readFileSync(path.join(root, 'docs/Customer_Message_Triage_Documentation.pdf')).subarray(0, 5).toString(), '%PDF-'));
+test('the PDF is a real PDF', () => assert.equal(fs.readFileSync(path.join(root, 'docs/Customer_Message_Triage_Project_Report.pdf')).subarray(0, 5).toString(), '%PDF-'));
 test('no file in the repository contains a secret-looking string', () => {
   const skip = new Set(['node_modules', '.e2e', '.git']);
   const hits = [];

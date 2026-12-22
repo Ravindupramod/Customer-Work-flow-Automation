@@ -88,7 +88,7 @@ Provider-specific AI code is limited to three nodes (see [docs/SETUP.md](docs/SE
 
 | Document | For |
 |---|---|
-| [PDF documentation](docs/Customer_Message_Triage_Documentation.pdf) | Everyone: plain-language overview, worked example, 14 step cards, operations, safety, testing, technical reference |
+| [Project Report (PDF)](docs/Customer_Message_Triage_Project_Report.pdf) | Everyone: plain-language overview, worked example, 14 step cards, operations, safety, testing, technical reference |
 | [docs/SETUP.md](docs/SETUP.md) | Administrators |
 | [docs/OPERATIONS.md](docs/OPERATIONS.md) | Support team: reading the Slack message, statuses, recording decisions, troubleshooting |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Developers: steps, design decisions, security design |
