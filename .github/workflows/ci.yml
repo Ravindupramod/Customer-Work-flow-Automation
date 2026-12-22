@@ -26,6 +26,8 @@ jobs:
     name: End-to-end tests (real n8n, simulated AI and Slack)
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      E2E_N8N_VERSION: latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
