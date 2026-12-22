@@ -17,12 +17,20 @@ An [n8n](https://n8n.io) workflow that receives customer messages through a secu
 
 ## How it works
 
-```
- customer message --POST--> webhook (token) -> check -> duplicate? -> log "received" -> AI (retries) -> verify AI answer
-                                                                                                   |
-        answer to sender (200 / 202 / 400) <--- save log row <--- Slack notification <-------------+
-                                                     |
- reviewer --POST--> review address -> status: approved | rejected | needs_revision (reviewer + time stored; nothing is sent)
+```mermaid
+flowchart LR
+    A[Customer Message<br/>POST /webhook/customer-message-triage] --> B[Header Auth & Validate]
+    B -->|Invalid| C[Log 'failed' & Slack Alert<br/>HTTP 400]
+    B -->|Valid| D{Duplicate?}
+    D -->|Yes| E[Return 'duplicate'<br/>HTTP 200]
+    D -->|No| F[Log 'received']
+    F --> G[Anthropic LLM<br/>up to 3 retries]
+    G --> H[Validate AI Output]
+    H -->|OK| I[Save Log 'awaiting_approval'<br/>& Notify Slack]
+    H -->|Failed| J[Save Log 'needs_human'<br/>& Notify Slack]
+    I --> K[Respond HTTP 200<br/>no draft in response]
+    J --> L[Respond HTTP 202]
+    M[Reviewer<br/>POST /webhook/customer-message-review] --> N[Update Status:<br/>approved / rejected / needs_revision<br/>nothing sent to customer]
 ```
 
 Statuses: `received` -> `awaiting_approval` -> `approved` / `rejected` / `needs_revision`; plus `needs_human` (AI or Slack failed) and `failed` (invalid input).
