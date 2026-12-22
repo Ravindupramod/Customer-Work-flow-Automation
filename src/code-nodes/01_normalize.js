@@ -1,4 +1,7 @@
-// Normalize & validate the webhook payload. Never throws; always returns exactly one item.
+/**
+ * Normalize & validate the inbound triage webhook payload.
+ * Never throws; always returns exactly one item.
+ */
 const MAX_MESSAGE_CHARS = 5000;
 const MAX_FIELD_CHARS = 200;
 const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);

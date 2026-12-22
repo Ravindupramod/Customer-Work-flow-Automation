@@ -1,4 +1,7 @@
-// Decide: ok | retry | failed. $runIndex counts passes through this node in the retry loop (0,1,2,3).
+/**
+ * Classify the LLM HTTP response into 'ok', 'retry', or 'failed'.
+ * $runIndex counts passes through this node in the retry loop (0, 1, 2, 3).
+ */
 const MAX_RETRIES = 3;
 const res = $input.first().json || {};
 const attempt = $runIndex;               // 0 = first call

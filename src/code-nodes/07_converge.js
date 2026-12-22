@@ -1,4 +1,7 @@
-// Merge the invalid-input path and the AI path, and pick the Slack channel (set in 'Config - Edit Me').
+/**
+ * Merge the invalid-input path and the AI path, and select the target Slack channel
+ * from 'Config - Edit Me'.
+ */
 const cfg = $('Config - Edit Me').first().json;
 const SUPPORT_CHANNEL_ID = cfg.supportChannelId;
 const ESCALATION_CHANNEL_ID = cfg.escalationChannelId || '';

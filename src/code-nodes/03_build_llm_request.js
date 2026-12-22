@@ -1,4 +1,7 @@
-// Builds the LLM request. Change MODEL here (or swap provider by replacing this node + the HTTP node).
+/**
+ * Build the Anthropic Messages API request with forced tool_use ('record_triage').
+ * Provider-specific request shaping is isolated to this node.
+ */
 const MODEL = $('Config - Edit Me').first().json.llmModel;   // edit in the 'Config - Edit Me' node
 const r = $('Normalize & Validate Input').first().json.record;
 

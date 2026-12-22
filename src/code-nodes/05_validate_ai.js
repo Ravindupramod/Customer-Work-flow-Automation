@@ -1,4 +1,7 @@
-// Parse + validate LLM output, then build the log record and the Slack text.
+/**
+ * Parse and validate the LLM output, then build the audit log record and
+ * HTML-escaped Slack notification text.
+ */
 const c = $json;
 const n = $('Normalize & Validate Input').first().json;
 const r = n.record;

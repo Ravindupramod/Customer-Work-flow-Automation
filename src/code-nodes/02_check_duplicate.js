@@ -1,4 +1,7 @@
-// Decide whether this message_id was already processed. "failed" rows (validation failures) don't count.
+/**
+ * Determine whether this message_id was already processed.
+ * Rows with status "failed" (validation failures) do not count as duplicates.
+ */
 const n = $('Normalize & Validate Input').first().json;
 const items = $input.all().map(i => i.json || {});
 const lookupFailed = items.some(j => j.error);

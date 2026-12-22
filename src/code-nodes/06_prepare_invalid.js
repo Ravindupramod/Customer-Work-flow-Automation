@@ -1,4 +1,7 @@
-// Build a log record + internal notification for input that failed validation. The LLM is never called.
+/**
+ * Build a log record and internal Slack notification for input that failed
+ * validation. The LLM is never called on this path.
+ */
 const n = $json;
 const r = n.record;
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

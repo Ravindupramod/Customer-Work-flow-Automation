@@ -1,5 +1,7 @@
 # Customer Message Triage - AI drafts, people decide
 
+[English](README.md) | [日本語 (Japanese)](README.ja.md)
+
 An [n8n](https://n8n.io) workflow that receives customer messages through a secure webhook, validates them, asks an AI model to classify
 **category, urgency and sentiment** and to write a **draft reply**, posts the result to an internal **Slack** channel for review, and records everything in an **audit log**.
 
@@ -101,6 +103,7 @@ Broken JSON sent with a JSON content type is refused by n8n (422) before the wor
 duplicate detection is not atomic for simultaneous identical requests; Slack Approve/Reject buttons are not built (a review endpoint records decisions instead);
 the log holds personal data and needs retention and access rules. Details: PDF chapter 12 and [SECURITY.md](SECURITY.md).
 
-## Contributing, security, license
+## Author & License
 
-[CONTRIBUTING.md](CONTRIBUTING.md) - [SECURITY.md](SECURITY.md) - [CHANGELOG.md](CHANGELOG.md) - [MIT License](LICENSE)
+- **Author:** Ravindu Pramod Gajasinghe
+- **Contributing, Security & License:** [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md) · [MIT License](LICENSE)

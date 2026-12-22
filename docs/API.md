@@ -1,7 +1,10 @@
-# Web interface reference
+# Web Interface Reference
 
-Both addresses require the Header Auth credential you created (header name and value). Production addresses start with `/webhook/`,
-test addresses with `/webhook-test/` (while the workflow is open in the editor and listening).
+> **Authentication:** Both endpoints require the **Header Auth** credential configured in n8n (default header: `X-Webhook-Token`).
+> - **Production URLs:** `/webhook/...` (active after publishing)
+> - **Test URLs:** `/webhook-test/...` (active while listening in the n8n editor)
+
+---
 
 ## `POST /webhook/customer-message-triage`
 

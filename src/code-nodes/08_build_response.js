@@ -1,3 +1,7 @@
+/**
+ * Build the HTTP response for the triage webhook.
+ * The draft reply is deliberately excluded from the response payload.
+ */
 const rec = $('Converge Record').first().json;
 const notifFailed = $('Data Table - Log Notification Failure').isExecuted;
 const notification = !rec.notify ? 'skipped' : (notifFailed ? 'failed' : 'sent');
